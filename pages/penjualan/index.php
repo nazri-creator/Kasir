@@ -106,7 +106,7 @@ if (!isset($_SESSION['login'])) {
                     $no = 1;
                     $query = mysqli_query($conn, "SELECT transaksi.*, user.username 
                                                 FROM transaksi  
-                                                JOIN user    ON transaksi.user_id = user.id 
+                                                JOIN user ON transaksi.user_id = user.id 
                                                 ORDER BY transaksi.id_transaksi DESC");
                     while ($t = mysqli_fetch_assoc($query)) :   
                     ?>

@@ -15,16 +15,6 @@
         font-size: 13px;
     }
 
-    .sidebar .collapse a::before {
-        content: "";
-        position: absolute;
-        left: 30px;
-        top: 50%;
-        width: 8px;
-        height: 1px;
-        background-color: #aaa;
-    }
-
     .sidebar a {
         color: #fff;
         display: flex;
@@ -61,7 +51,7 @@
     <hr style="color:white;">
 
     <!-- DASHBOARD -->
-    <a href="dashboard.php">
+    <a href="../../pages/dashboard.php">
         <i class="fi fi-sr-home"></i> Dashboard
     </a>
 
@@ -78,12 +68,12 @@
                                 ? 'show' : ''; ?>"
         id="masterMenu">
 
-        <a href="../pages/kategori/index.php"
+        <a href="/kasir/pages/kategori/index.php"
             class="<?= strpos($_SERVER['REQUEST_URI'], 'kategori') ? 'active' : ''; ?>">
             <i class="fi fi-sr-dot-circle"></i> Kategori
         </a>
 
-        <a href="../pages/produk/index.php"
+        <a href="/kasir/pages/produk/index.php"
             class="<?= strpos($_SERVER['REQUEST_URI'], 'produk') ? 'active' : ''; ?>">
             <i class="fi fi-sr-dot-circle"></i> Produk
         </a>
@@ -93,16 +83,22 @@
     <a data-bs-toggle="collapse" href="#transaksiMenu">
         <i class="fi fi-sr-shopping-cart"></i> Transaksi
     </a>
-    <div class="collapse <?= ($currentPage == 'index.php' && strpos($_SERVER['REQUEST_URI'], 'pembelian')) ||
-                                ($currentPage == 'index.php' && strpos($_SERVER['REQUEST_URI'], 'penjualan'))
-                                ? 'show' : ''; ?>" id="transaksiMenu">
-        <a href="../pages/pembelian/index.php">
-            <i class="fi fi-sr-dot-circle"></i> Pembelian
-        </a>
-        <a href="../pages/penjualan/index.php">
+    <div class="collapse <?= ($currentPage == 'index.php' && strpos($_SERVER['REQUEST_URI'], 'penjualan')) ||
+                                ($currentPage == 'index.php' && strpos($_SERVER['REQUEST_URI'], 'pembelian'))
+                                ? 'show' : ''; ?>"
+        id="transaksiMenu">
+
+        <a href="/kasir/pages/penjualan/index.php"
+            class="<?= strpos($_SERVER['REQUEST_URI'], 'penjualan') ? 'active' : ''; ?>">
             <i class="fi fi-sr-dot-circle"></i> Penjualan
         </a>
+
+        <a href="/kasir/pages/pembelian/index.php"
+            class="<?= strpos($_SERVER['REQUEST_URI'], 'pembelian') ? 'active' : ''; ?>">
+            <i class="fi fi-sr-dot-circle"></i> Pembelian
+        </a>
     </div>
+
 
     <!-- REPORT -->
     <a href="#">
@@ -110,7 +106,7 @@
     </a>
 
     <!-- LOGOUT -->
-    <a href="../logout.php" style="color:#ff4d4d;" onclick="return confirm('Yakin mau logout?')" style="color:red; text-decoration:none;">
+    <a href="../logout.php" style="color:#ff4d4d; text-decoration:none;" onclick="return confirm('Yakin mau logout?')">
         <i class="fi fi-sr-sign-out-alt"></i> Logout
     </a>
 
