@@ -26,6 +26,19 @@ if(isset($_GET['hapus'])){
 
 <?php include '../../layout/header.php'; ?>
 <?php include '../../layout/sidebar.php'; ?>
+    <a data-bs-toggle="collapse" href="#transaksiMenu">
+        <i class="fi fi-sr-shopping-cart"></i> Transaksi
+    </a>
+    <div class="collapse <?= ($currentPage == 'index.php' && strpos($_SERVER['REQUEST_URI'], 'pembelian')) ||
+                                ($currentPage == 'index.php' && strpos($_SERVER['REQUEST_URI'], 'penjualan'))
+                                ? 'show' : ''; ?>" id="transaksiMenu">
+        <a href="transaksi.php">
+            <i class="fi fi-sr-dot-circle"></i> Pembelian
+        </a>
+        <a href="../pages/penjualan/index.php">
+            <i class="fi fi-sr-dot-circle"></i> Penjualan
+        </a>
+    </div>
 
 <div class="content">
     <div class="container-fluid">

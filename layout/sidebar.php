@@ -96,7 +96,7 @@
     <div class="collapse <?= ($currentPage == 'index.php' && strpos($_SERVER['REQUEST_URI'], 'pembelian')) ||
                                 ($currentPage == 'index.php' && strpos($_SERVER['REQUEST_URI'], 'penjualan'))
                                 ? 'show' : ''; ?>" id="transaksiMenu">
-        <a href="transaksi.php">
+        <a href="../pages/pembelian/index.php">
             <i class="fi fi-sr-dot-circle"></i> Pembelian
         </a>
         <a href="../pages/penjualan/index.php">
