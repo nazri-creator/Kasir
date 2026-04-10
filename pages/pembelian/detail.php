@@ -76,7 +76,7 @@ if (!$pembelian) {
                 <tbody>
                     <?php
                     $no = 1;
-                    $queryDetail = mysqli_query($conn, "SELECT pembelian_detail.*, produk.nama_produk 
+                    $queryDetail = mysqli_query($conn, "SELECT pembelian_detail.*, produk.nama_produk
                                                         FROM pembelian_detail 
                                                         JOIN produk ON pembelian_detail.produk_id = produk.id 
                                                         WHERE pembelian_detail.pembelian_id = '$id'");

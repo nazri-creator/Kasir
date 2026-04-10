@@ -31,7 +31,7 @@ if (!$pembelian) {
 
 <div class="content p-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4>Detail Pembelian: <span class="text-primary">#<?= $id ?></span></h4>
+        <h4>Detail Penjualan: <span class="text-primary">#<?= $id ?></span></h4>
         <a href="index.php" class="btn btn-secondary btn-sm">
             <i class="fi fi-sr-arrow-left"></i> Kembali
         </a>
@@ -76,7 +76,7 @@ if (!$pembelian) {
                 <tbody>
                     <?php
                     $no = 1;
-                    $queryDetail = mysqli_query($conn, "SELECT transaksi_detail.*, produk.nama_produk, produk.harga_beli 
+                    $queryDetail = mysqli_query($conn, "SELECT transaksi_detail.*, produk.nama_produk, produk.harga_jual 
                                                         FROM transaksi_detail 
                                                         JOIN produk ON transaksi_detail.produk_id = produk.id 
                                                         WHERE transaksi_detail.transaksi_id = '$id'");
@@ -85,7 +85,7 @@ if (!$pembelian) {
                         <tr>
                             <td><?= $no++ ?></td>
                             <td><?= $d['nama_produk'] ?></td>
-                            <td class="text-end">Rp <?= number_format($d['harga_beli']) ?></td>
+                            <td class="text-end">Rp <?= number_format($d['harga_jual']) ?></td>
                             <td class="text-center"><?= $d['qty'] ?></td>
                             <td class="text-end fw-bold">Rp <?= number_format($d['subtotal']) ?></td>
                         </tr>

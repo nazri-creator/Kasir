@@ -51,7 +51,7 @@
     <hr style="color:white;">
 
     <!-- DASHBOARD -->
-    <a href="../../pages/dashboard.php">
+    <a href="/kasir/pages/dashboard.php">   
         <i class="fi fi-sr-home"></i> Dashboard
     </a>
 
@@ -101,9 +101,25 @@
 
 
     <!-- REPORT -->
-    <a href="#">
+    <a data-bs-toggle="collapse" href="#reportMenu">
         <i class="fi fi-sr-chart-pie"></i> Report
     </a>
+
+    <div class="collapse <?= ($currentPage == 'index.php' && strpos($_SERVER['REQUEST_URI'], 'penjualan')) ||
+                                ($currentPage == 'index.php' && strpos($_SERVER['REQUEST_URI'], 'pembelian'))
+                                ? 'show' : ''; ?>"
+        id="reportMenu">
+
+        <a href="/kasir/pages/report/penjualan/index.php"
+            class="<?= strpos($_SERVER['REQUEST_URI'], 'penjualan') ? 'active' : ''; ?>">   
+            <i class="fi fi-sr-dot-circle"></i> Penjualan
+        </a>
+
+        <a href="/kasir/pages/report/pembelian/index.php"
+            class="<?= strpos($_SERVER['REQUEST_URI'], 'pembelian') ? 'active' : ''; ?>">
+            <i class="fi fi-sr-dot-circle"></i> Pembelian
+        </a>
+    </div>
 
     <!-- LOGOUT -->
     <a href="../logout.php" style="color:#ff4d4d; text-decoration:none;" onclick="return confirm('Yakin mau logout?')">
