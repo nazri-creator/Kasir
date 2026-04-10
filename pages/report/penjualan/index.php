@@ -33,11 +33,33 @@ $summary = mysqli_fetch_assoc($summary_q);
 <?php include '../../../layout/header.php'; ?>
 <?php include '../../../layout/sidebar.php'; ?>
 
+<style>
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .content {
+            padding: 0 !important;
+        }
+    }
+    .kpi-card {
+        transition: transform 0.2s;
+        border-left: 5px solid;
+    }
+    .kpi-card:hover {
+        transform: translateY(-5px);
+    }
+</style>    
+
 <div class="content p-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h4 class="fw-bold"><i class="fi fi-sr-stats"></i> Report Penjualan</h4>
         <div class="no-print">
-            <a href="#" target="_blank" class="btn btn-outline-primary shadow-sm">
+            <a href="print.php?tgl_mulai=<?= $tgl_mulai ?>&tgl_selesai=<?= $tgl_selesai ?>" target="_blank" class="btn btn-outline-primary shadow-sm">
                 <i class="fi fi-sr-print"></i> Cetak Report (A4)
             </a>
         </div>
